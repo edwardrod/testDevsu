@@ -1,0 +1,26 @@
+Conclusiones y hallazgos - Devsu QA Automation Suite
+
+Resumen
+- Se implementó una suite BDD para validar flujos críticos de API y web.
+- La solución integra Karate para API y Serenity BDD (Screenplay + Cucumber) para web.
+- El proyecto está estructurado para ejecución selectiva por runner y generación de evidencias.
+
+Hallazgos técnicos
+- El runner de inicio de sesión (TestRunnerInicioSesion) ejecutó correctamente en la última validación local.
+- Los reportes se generan en rutas estándar de Gradle/Karate/Serenity, facilitando trazabilidad.
+- Se identificó la importancia de aislar ejecución por runner para evitar ruido de escenarios no objetivo.
+
+Conclusiones
+- La automatización cubre flujos de alto valor de negocio (gestión de usuario y compra).
+- La arquitectura actual permite mantenimiento incremental y extensión de escenarios.
+- El proceso de entrega queda estandarizado mediante empaquetado reproducible en .zip.
+
+Recomendaciones
+- Mantener nomenclatura consistente entre features, steps y runners.
+- Ejecutar regresión mínima por módulo antes de empaquetar entrega final.
+- Versionar evidencia (reportes y logs) para facilitar auditoría técnica.
+
+Evidencia sugerida en la entrega
+- Comandos ejecutados.
+- Resultado de ejecución (exit code y/o resumen de tests).
+- Capturas o HTML de reportes generados.

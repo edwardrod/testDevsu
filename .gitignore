@@ -1,0 +1,48 @@
+# =========================
+# Build / Gradle
+# =========================
+.gradle/
+build/
+out/
+target/
+bin/
+
+# =========================
+# Test reports / execution artifacts
+# =========================
+karate-reports/
+reports/
+test-results/
+timeline/
+
+# Serenity generated site
+target/site/serenity/
+
+# =========================
+# IDE / Editor
+# =========================
+.idea/
+*.iml
+
+# VS Code local workspace files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# =========================
+# Logs / temp
+# =========================
+*.log
+*.tmp
+*.swp
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db

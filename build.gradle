@@ -1,0 +1,66 @@
+plugins {
+    id "net.serenity-bdd.serenity-gradle-plugin" version "5.0.4"
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+}
+
+defaultTasks 'clean','test','aggregate'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityCoreVersion = '5.0.4'
+    karateVersion = '1.4.1'
+
+    junitVersion = '6.0.1'
+    junit4Version = '4.13.2'
+    junitPlatformVersion = '1.9.2'
+    cucumberVersion = '7.11.1'
+
+    jnaVersion = '5.13.0'
+    assertJVersion = '3.24.2'
+    slf4jVersion = '1.7.30'
+    logbackVersion = '1.2.10'
+}
+
+dependencies {
+    implementation "com.intuit.karate:karate-junit5:${karateVersion}"
+
+    // Serenity BDD + Screenplay
+    testImplementation "net.serenity-bdd:serenity-core:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-junit5:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-cucumber:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-screenplay:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-screenplay-rest:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-ensure:${serenityCoreVersion}",
+                "net.serenity-bdd:serenity-screenplay-webdriver:${serenityCoreVersion}",
+
+                // JUnit + Cucumber engines
+                "org.junit.jupiter:junit-jupiter-api:${junitVersion}",
+                "org.junit.jupiter:junit-jupiter-engine:${junitVersion}",
+                "junit:junit:${junit4Version}",
+                "org.junit.platform:junit-platform-suite-api:${junitPlatformVersion}",
+                "org.junit.platform:junit-platform-suite-engine:${junitPlatformVersion}",
+                "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}",
+
+                // Utilidades de soporte
+                "net.java.dev.jna:jna:${jnaVersion}",
+                "net.java.dev.jna:jna-platform:${jnaVersion}",
+                "org.assertj:assertj-core:${assertJVersion}",
+                "ch.qos.logback:logback-classic:${logbackVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}",
+                "org.junit.platform:junit-platform-console:${junitPlatformVersion}"
+}
+
+test {
+    useJUnitPlatform()
+    testLogging.showStandardStreams = true
+    systemProperties System.getProperties()
+}
+
+gradle.startParameter.continueOnFailure = true
+
+test.finalizedBy(aggregate)
