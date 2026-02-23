@@ -31,7 +31,7 @@ Este repositorio contiene pruebas automatizadas para:
 ### 1) Clonar repositorio
 
 ```bash
-git clone https://github.com/edwardrod/testDevsu
+git clone https://github.com/edwardrod/testDevsu.git
 cd testDevsu
 ```
 

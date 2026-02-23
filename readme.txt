@@ -6,7 +6,7 @@ Devsu QA Automation Suite - Instrucciones de ejecución (paso a paso)
 - Acceso a internet para descargar dependencias la primera vez.
 
 2) Clonar y abrir el proyecto
-- git clone https://github.com/edwardrod/testDevsu
+- git clone https://github.com/edwardrod/testDevsu.git
 - cd testDevsu
 
 3) Compilar clases de pruebas
